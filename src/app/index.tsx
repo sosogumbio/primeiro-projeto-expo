@@ -1,98 +1,86 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import praia from "@/assets/praia.jpg";
+import { Link } from 'expo-router';
+import { useState } from "react";
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function Index() {
+  const [nome, setNome] = useState<string>("");
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <Link href="/aluno">
+        <Text>Clique aqui para ir até Aluno</Text>
+      </Link>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Link href="/professor">
+        <Text>Clique aqui para ir até Professor</Text>
+      </Link>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <TextInput 
+        style={{
+          width: "80%",
+          borderColor: "#000",
+          borderWidth: 2,
+          borderRadius: 8
+        }}
+        onChangeText={setNome} // o que acontece quando o valor é atualizado
+        value={nome} // valor associado ao TextInput
+      />
+
+      <Pressable
+        onLongPress={() => { alert("Segurou o botão") }}
+        delayLongPress={5500}
+        style={{
+          backgroundColor: "#02a8be",
+          width: "40%",
+          paddingTop: 10,
+          paddingBottom: 10,
+          paddingLeft: 10,
+          paddingRight: 10,
+          borderRadius: 8
+        }}
+      >
+        <Text style={{ 
+          color: "#fff", alignContent: "center",
+          textAlign: "center"
+         }}>Clique aqui</Text>
+      </Pressable>
+
+      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Text> Este é um exemplo de texto </Text>
+
+      <View>
+        <Image
+          style={{
+            width: 200,
+            height: 200
+          }}
+          source={{
+            uri: 'https://blog.triiio.com.br/wp-content/uploads/2023/08/casa-na-praia-1000x635.jpg'
+
+          }}
+        />
+
+        <Image
+          style={{
+            width: 200,
+            height: 200,
+            borderRadius: 10
+          }}
+          source={praia}
+        />
+      </View>
+
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
